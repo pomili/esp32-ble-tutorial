@@ -1,0 +1,43 @@
+# ============================================================
+# 第 1 章：BLE 简介与 NimBLE 初始化 — sdkconfig 默认配置
+# ============================================================
+# 说明：
+#   ESP-IDF 使用 Kconfig 系统管理配置。
+#   此文件提供最小化的 NimBLE 启用配置。
+#   运行 idf.py build 时，这些值会合并到 sdkconfig 中。
+
+# ---------- 启用蓝牙 ----------
+CONFIG_BT_ENABLED=y
+
+# ---------- 选择 NimBLE 协议栈（而非 Bluedroid） ----------
+CONFIG_BT_NIMBLE_ENABLED=y
+
+# ---------- NimBLE Host 基础配置 ----------
+# 最大并发连接数（本章不建立连接，设为最小值）
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+
+# 支持的 BLE 角色（Peripheral）
+CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=y
+
+# 是否启用 BLE 广播扩展（5.0 Extended Advertising）
+# 第 1 章不涉及广播，关闭以减小固件体积
+CONFIG_BT_NIMBLE_EXT_ADV=n
+
+# ---------- NimBLE 日志级别 ----------
+# 0=DEBUG, 1=INFO, 2=WARN, 3=ERROR
+CONFIG_BT_NIMBLE_LOG_LEVEL=1
+
+# ---------- ESP32-S3 蓝牙控制器配置 ----------
+# 使用 ESP32 内置蓝牙控制器（非外部控制器）
+CONFIG_BT_CTRL_MODE_EFF=1
+
+# 蓝牙控制器任务优先级
+CONFIG_BT_CTRL_PINNED_TO_CORE=0
+
+# ---------- NVS 支持（存储 BLE 绑定信息） ----------
+CONFIG_NVS_ENABLED=y
+
+# ---------- 主频设置 ----------
+# ESP32-S3 推荐 160MHz 以获得稳定的 BLE 性能
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ=160

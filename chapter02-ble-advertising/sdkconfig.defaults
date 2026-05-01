@@ -1,0 +1,51 @@
+# ============================================================
+# 第 2 章：BLE 广播 — sdkconfig 默认配置
+# ============================================================
+# 说明：
+#   本章需要启用 Peripheral 角色以支持广播功能。
+#   相比第 1 章，新增了 CONFIG_BT_NIMBLE_ROLE_PERIPHERAL。
+
+# ---------- 启用蓝牙 ----------
+CONFIG_BT_ENABLED=y
+
+# ---------- 选择 NimBLE 协议栈 ----------
+CONFIG_BT_NIMBLE_ENABLED=y
+
+# ---------- NimBLE 角色配置 ----------
+# Peripheral 角色：支持广播和接受连接
+CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=y
+
+# 不启用 Central 角色和 Observer 角色（减少体积）
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=n
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=n
+
+# ---------- NimBLE 连接配置 ----------
+# 最大并发连接数（作为 Peripheral 可接受的连接数）
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=2
+
+# ---------- BLE 广播配置 ----------
+# 传统广播的最大数据长度：31 字节
+# 本章的两个广播模式均不超过此限制
+# （iBeacon: 30 字节, 普通广播: ~20 字节）
+
+# 禁用 BLE 5.0 扩展广播（本章不需要）
+CONFIG_BT_NIMBLE_EXT_ADV=n
+
+# ---------- NimBLE 日志级别 ----------
+# 1 = INFO 级别
+CONFIG_BT_NIMBLE_LOG_LEVEL=1
+
+# ---------- ESP32-S3 蓝牙控制器配置 ----------
+CONFIG_BT_CTRL_MODE_EFF=1
+CONFIG_BT_CTRL_PINNED_TO_CORE=0
+
+# ---------- NVS 支持 ----------
+CONFIG_NVS_ENABLED=y
+
+# ---------- FreeRTOS 定时器 ----------
+# 本章使用 FreeRTOS 软件定时器，确保启用
+CONFIG_FREERTOS_USE_TIMERS=y
+
+# ---------- 主频设置 ----------
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ=160

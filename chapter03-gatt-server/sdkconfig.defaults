@@ -1,0 +1,42 @@
+# =============================================================
+# ESP32-S3 BLE Tutorial - Chapter 3: GATT Server (Peripheral)
+# sdkconfig.defaults
+# =============================================================
+
+# Enable Bluetooth
+CONFIG_BT_ENABLED=y
+
+# Use NimBLE host stack (not Bluedroid)
+CONFIG_BT_NIMBLE_ENABLED=y
+
+# Peripheral role enabled; Central role disabled
+CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=y
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=n
+
+# GATT server enabled
+CONFIG_BT_NIMBLE_GATT_SERVER=y
+CONFIG_BT_NIMBLE_GATT_CLIENT=n
+
+# BLE-only mode (no Classic Bluetooth)
+CONFIG_BTDM_CTRL_MODE_BLE_ONLY=y
+
+# Controller BLE max connections
+CONFIG_BTDM_CTRL_BLE_MAX_CONN=3
+
+# NimBLE host max connections
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=3
+
+# NimBLE max CCCD subscriptions (notify/indicate registrations)
+CONFIG_BT_NIMBLE_MAX_CCCDS=8
+
+# Disable debug logging (keep the console clean; enable for troubleshooting)
+CONFIG_BT_NIMBLE_DEBUG=n
+
+# Default MTU size
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=256
+
+# Device name (default, overridden at runtime via ble_svc_gap_device_name_set)
+CONFIG_BT_NIMBLE_SVC_GAP_DEVICE_NAME="ESP32-BLE-Tutorial"
+
+# Enable NVS support
+CONFIG_NVS_ENABLED=y
